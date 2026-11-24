@@ -3,9 +3,10 @@ cmake_minimum_required(VERSION 4.0)
 find_package(cmake-bare REQUIRED PATHS node_modules/cmake-bare)
 find_package(cmake-fetch REQUIRED PATHS node_modules/cmake-fetch)
 find_package(cmake-napi REQUIRED PATHS node_modules/cmake-napi)
-find_package(cmake-npm REQUIRED PATHS node_modules/cmake-npm)
 
 project(bare_storage C)
+
+fetch_package("github:holepunchto/libnapish#8cbfe78")
 
 if(APPLE)
   enable_language(OBJCXX)
@@ -59,16 +60,8 @@ else()
   )
 endif()
 
-target_compile_definitions(
+target_link_libraries(
   ${bare_storage_node}
   PRIVATE
-    NAPI_VERSION=9
-)
-
-resolve_node_module(bare-compat-napi compat)
-
-target_include_directories(
-  ${bare_storage_node}
-  PRIVATE
-    "${compat}/include"
+    napish::static
 )
